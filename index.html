@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qarz Daftari | Dark Premium</title>
+    <style>
+        :root {
+            /* Asosiy Premium ranglar */
+            --primary: #38bdf8;       /* Ochiq moviy (Dark mode uchun) */
+            --primary-hover: #0ea5e9;
+            --secondary: #2dd4bf;     /* Ochiq feruza */
+            
+            /* Orqa fon va formalar - TO'Q RANGDA */
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            --card-bg: rgba(30, 41, 59, 0.7); /* Oq o'rniga to'q-ko'k shaffof rang */
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            
+            /* Matn ranglari - OCH RANGDA */
+            --text-main: #f8fafc;     /* Oq matn */
+            --text-muted: #94a3b8;    /* Ochiq kulrang matn */
+            --border-color: rgba(255, 255, 255, 0.15); /* Nozik chiziqlar */
+            
+            /* Funksional ranglar */
+            --success: #10b981;       
+            --success-light: rgba(16, 185, 129, 0.15);
+            --success-hover: #059669;
+            
+            --danger: #f43f5e;        
+            --danger-light: rgba(244, 63, 94, 0.15);
+            --danger-hover: #e11d48;
+            
+            --warning: #fbbf24;
+            --warning-light: rgba(251, 191, 36, 0.15);
+            
+            --info: #818cf8;          
+            --info-hover: #6366f1;
+            
+            --add-btn: #60a5fa;       
+            --add-btn-hover: #3b82f6;
+            
+            /* Elementlar orqa foni */
+            --item-bg: rgba(15, 23, 42, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--text-main);
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-top: 20px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        header h1 {
+            font-size: 2.8em;
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+            background: linear-gradient(to right, #38bdf8, #34d399);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 20px rgba(56, 189, 248, 0.2);
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeIn 1s ease;
+        }
+
+        .tab-button {
+            padding: 14px 30px;
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background: var(--glass-bg);
+            color: var(--text-main);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-button.active {
+            background: linear-gradient(135deg, var(--primary-hover), var(--secondary));
+            border-color: transparent;
+            box-shadow: 0 10px 25px -5px rgba(14, 165, 233, 0.3);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .tab-button:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .tab-content {
+            display: none;
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 15px;
+            color: var(--text-main);
+            transition: all 0.3s ease;
+            background-color: var(--item-bg);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background-color: rgba(15, 23, 42, 0.8);
+            box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.15);
+        }
+
+        .field-error {
+            color: var(--danger);
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .field-error.show { display: block; }
+        
+        /* Input ichidagi sanani oqaytirish */
+        ::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-hover), var(--secondary));
+            color: white;
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px -5px rgba(14, 165, 233, 0.3);
+            margin-top: 10px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.01);
+            box-shadow: 0 15px 25px -5px rgba(14, 165, 233, 0.4);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--item-bg);
+            padding: 24px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .toolbar-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .toolbar-row .btn-action {
+            flex: 0 0 auto;
+            min-width: 160px;
+        }
+
+        .search-box {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .search-box input {
+            padding-left: 50px;
+            border-radius: 16px;
+            padding-top: 16px;
+            padding-bottom: 16px;
+            background: var(--item-bg);
+        }
+
+        .search-box::before {
+            content: "🔍";
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+            opacity: 0.7;
+        }
+
+        .debtors-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .debtor-card {
+            background: var(--item-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .debtor-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .debtor-card.paid {
+            border-color: rgba(45, 212, 191, 0.3);
+            background: rgba(45, 212, 191, 0.05);
+        }
+
+        .debtor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .debtor-info h3 {
+            color: var(--text-main);
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .debtor-info p {
+            color: var(--text-muted);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+        
+        .debtor-info b {
+            color: var(--text-main);
+        }
+
+        .debtor-amount {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            background: rgba(56, 189, 248, 0.1);
+            padding: 8px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .debtor-card.paid .debtor-amount {
+            color: var(--success);
+            background: var(--success-light);
+            border-color: rgba(16, 185, 129, 0.2);
+        }
+
+        .time-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(0,0,0,0.2);
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        
+        .time-info b {
+            color: var(--text-main);
+        }
+
+        .debtor-status {
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .debtor-status.pending { background: var(--warning-light); color: var(--warning); }
+        .debtor-status.paid { background: var(--success-light); color: var(--success); }
+
+        .debtor-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 5px;
+            flex-wrap: wrap;
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            min-width: 120px;
+            color: white;
+        }
+
+        .btn-success { background: var(--success); }
+        .btn-success:hover { background: var(--success-hover); transform: translateY(-2px); }
+        
+        .btn-danger { background: var(--danger); }
+        .btn-danger:hover { background: var(--danger-hover); transform: translateY(-2px); }
+
+        .btn-add { background: var(--add-btn); }
+        .btn-add:hover { background: var(--add-btn-hover); transform: translateY(-2px); }
+
+        .btn-info { background: var(--info); }
+        .btn-info:hover { background: var(--info-hover); transform: translateY(-2px); }
+
+        .btn-warning { background: var(--warning); color: #1e293b; }
+        .btn-warning:hover { background: #f59e0b; transform: translateY(-2px); }
+
+        .empty-message {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+            font-size: 16px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 16px;
+            border: 1px dashed var(--border-color);
+            font-weight: 500;
+        }
+
+        /* Modal oynalar */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: var(--bg-gradient);
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.7);
+            border: 1px solid var(--glass-border);
+        }
+
+        .modal-content h3 {
+            margin-bottom: 20px;
+            color: var(--text-main);
+            text-align: center;
+            font-weight: 800;
+            font-size: 22px;
+        }
+
+        .modal-content p.modal-text {
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .history-list {
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+            max-height: 400px;
+            padding-right: 5px;
+        }
+
+        .history-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .history-list::-webkit-scrollbar-thumb {
+            background-color: var(--primary);
+            border-radius: 10px;
+        }
+
+        .history-item {
+            background: var(--item-bg);
+            padding: 15px 18px;
+            border-radius: 12px;
+            border-left: 5px solid var(--primary);
+            transition: transform 0.2s;
+        }
+        
+        .history-item.repay {
+            border-left-color: var(--success);
+            background: var(--success-light);
+        }
+
+        .history-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .history-item-title {
+            font-weight: 700;
+            color: var(--text-main);
+            font-size: 15px;
+        }
+
+        .history-item-amount {
+            font-weight: 800;
+            font-size: 16px;
+        }
+        .history-item.repay .history-item-amount { color: var(--success); }
+        .history-item:not(.repay) .history-item-amount { color: var(--primary); }
+
+        .history-item-date {
+            font-size: 13px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 500;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--item-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast.success { border-color: var(--success); }
+        .toast.error { border-color: var(--danger); }
+        
+        /* Select elementlari opsiya ranglari dark mode uchun */
+        option {
+            background-color: #1e293b;
+            color: white;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 768px) {
+            .form-row { grid-template-columns: 1fr; gap: 16px; }
+            header h1 { font-size: 2.2em; }
+            .tabs { flex-direction: column; }
+            .tab-content { padding: 24px; }
+            .debtor-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+            .debtor-amount { align-self: flex-start; }
+            .debtor-actions { flex-direction: column; }
+            .btn-action { width: 100%; }
+            .toolbar-row { flex-direction: column; }
+            .toolbar-row .btn-action { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Qarz Daftari</h1>
+            <p>Moliya va qarzlarni aqlli boshqarish</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-button active" id="tab-add-debt" onclick="switchTab('add-debt', this)">
+                <span style="font-size: 20px;">➕</span> Qarz Qo'shish
+            </button>
+            <button class="tab-button" id="tab-debtors" onclick="switchTab('debtors', this)">
+                <span style="font-size: 20px;">👥</span> Qarzdorlar 
+            </button>
+        </div>
+
+        <!-- Qarz qo'shish bo'limi -->
+        <div id="add-debt" class="tab-content active">
+            <h2 style="margin-bottom: 24px; font-size: 1.6rem; color: var(--text-main); font-weight: 800;">Yangi Qarz Ma'lumotlari</h2>
+            <form id="addDebtForm" onsubmit="addDebt(event)" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">👤 F.I.SH:</label>
+                        <input type="text" id="name" required placeholder="Ism va familiya">
+                        <div class="field-error" id="name-error">Iltimos, ism va familiyani kiriting.</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">📱 Telefon Raqami:</label>
+                        <input type="tel" id="phone" required placeholder="+998 90 123 45 67">
+                        <div class="field-error" id="phone-error">Iltimos, telefon raqamini kiriting.</div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="itemType">📦 Xizmat Turi:</label>
+                        <select id="itemType" required>
+                           
+                            <option value="Mashina yuvish">Mashina yuvish</option>
+                            <option value="Gilam yuvish">Gilam yuvish</option>
+                            
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="writtenDate">📅 Yozilgan Vaqti:</label>
+                        <input type="date" id="writtenDate" required>
+                    </div>
+                </div>
+
+                <div class="form-row" style="grid-template-columns: 1fr;">
+                    <div class="form-group">
+                        <label for="amount">💰 Qarz Miqdori (so'm):</label>
+                        <input type="number" id="amount" required placeholder="0" min="1" step="1">
+                        <div class="field-error" id="amount-error">Iltimos, 0 dan katta summa kiriting.</div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">Qarzni Saqlash</button>
+            </form>
+        </div>
+
+        <!-- Qarzdorlar ro'yxati bo'limi -->
+        <div id="debtors" class="tab-content">
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="total-debtors">0</div>
+                    <div class="stat-label">Faol Qarzdorlar</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="total-amount">0</div>
+                    <div class="stat-label">Jami Qarz (so'm)</div>
+                </div>
+            </div>
+
+            <div class="toolbar-row">
+                <button class="btn-action btn-info" style="margin:0;" onclick="exportData()">⬇️ Zaxira nusxa (Export)</button>
+                <button class="btn-action btn-add" style="margin:0;" onclick="document.getElementById('importFileInput').click()">⬆️ Tiklash (Import)</button>
+                <input type="file" id="importFileInput" accept="application/json" style="display:none" onchange="importData(event)">
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Ism, raqam yoki xizmat turi orqali qidiring..." onkeyup="searchDebtors()">
+            </div>
+
+            <div id="debtorsContainer" class="debtors-list">
+                <!-- Javascript orqali to'ldiriladi -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Harakatlar uchun Modal Oyna (Qo'shish/Qaytarish) -->
+    <div id="actionModal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 id="modalTitle">Summa kiritish</h3>
+            
+            <div id="extraItemTypeContainer" style="display: none; margin-bottom: 15px;">
+                <label for="extraItemType" style="margin-bottom: 5px; display: block;">Qaysi xizmat uchun qo'shilyapti?</label>
+                <select id="extraItemType" style="margin-bottom: 10px;">
+                    <option value="Mashina yuvish">Mashina yuvish</option>
+                    <option value="Gilam yuvish">Gilam yuvish</option>
+                    <option value="Boshqa">Boshqa</option>
+                </select>
+            </div>
+
+            <input type="number" id="modalAmount" placeholder="Summa (so'm)" min="1" step="1" style="margin-bottom: 10px;">
+            <input type="date" id="modalDate" style="margin-bottom: 10px;">
+            
+            <input type="hidden" id="modalDebtId">
+            <input type="hidden" id="modalActionType">
+            
+            <div class="modal-buttons">
+                <button class="btn-action" id="modalConfirmBtn" style="margin:0; width:100%; color: white;" onclick="confirmModalAction()">Bajarish</button>
+                <button class="btn-action btn-danger" style="margin:0; width:100%;" onclick="closeModal('actionModal')">Bekor qilish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tahrirlash uchun Modal Oyna -->
+    <div id="editModal" class="modal-overlay">
+        <div class="modal-content">
+            <h3>✏️ Ma'lumotlarni Tahrirlash</h3>
+            <label for="editName" style="margin-bottom: 5px; display:block;">👤 F.I.SH:</label>
+            <input type="text" id="editName" style="margin-bottom: 12px;">
+            <label for="editPhone" style="margin-bottom: 5px; display:block;">📱 Telefon Raqami:</label>
+            <input type="tel" id="editPhone" style="margin-bottom: 12px;">
+            <input type="hidden" id="editDebtId">
+            <div class="modal-buttons">
+                <button class="btn-action btn-success" style="margin:0; width:100%;" onclick="confirmEdit()">💾 Saqlash</button>
+                <button class="btn-action btn-danger" style="margin:0; width:100%;" onclick="closeModal('editModal')">Bekor qilish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tasdiqlash uchun Modal Oyna (masalan, o'chirish) -->
+    <div id="confirmModal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 id="confirmModalTitle">Tasdiqlaysizmi?</h3>
+            <p class="modal-text" id="confirmModalText"></p>
+            <div class="modal-buttons">
+                <button class="btn-action btn-danger" id="confirmModalYesBtn" style="margin:0; width:100%;">Ha, tasdiqlayman</button>
+                <button class="btn-action" style="margin:0; width:100%; background: var(--item-bg); color: var(--text-main); border: 1px solid var(--border-color);" onclick="closeModal('confirmModal')">Bekor qilish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Xabar uchun Modal Oyna (validatsiya va h.k.) -->
+    <div id="alertModal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 id="alertModalTitle">Xabar</h3>
+            <p class="modal-text" id="alertModalText"></p>
+            <div class="modal-buttons">
+                <button class="btn-action btn-info" style="margin:0; width:100%;" onclick="closeModal('alertModal')">Tushunarli</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tarix uchun Modal Oyna -->
+    <div id="historyModal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 id="historyModalTitle">Qarz Tarixi</h3>
+            <div class="history-list" id="historyListContainer">
+                <!-- Tarix shu yerga chiqadi -->
+            </div>
+            <div class="modal-buttons" style="margin-top: 20px;">
+                <button class="btn-action btn-danger" style="margin:0; width:100%;" onclick="closeModal('historyModal')">Yopish</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <div id="storageWarning" style="display:none; position:fixed; top:0; left:0; right:0; background:#f43f5e; color:white; text-align:center; padding:10px; font-weight:700; font-size:14px; z-index:3000;">
+        ⚠️ Brauzeringizda local saqlash ishlamayapti. Ma'lumotlar faqat shu sahifa ochiq turgunicha saqlanadi — sahifani yopsangiz, yo'qoladi.
+    </div>
+
+    <script>
+        // LocalStorage mavjud va ishlayotganini tekshirish (ba'zi brauzerlar/maxfiy rejim uni bloklaydi)
+        let storageAvailable = true;
+        function checkStorage() {
+            try {
+                const testKey = '__storage_test__';
+                localStorage.setItem(testKey, '1');
+                localStorage.removeItem(testKey);
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+        storageAvailable = checkStorage();
+        if (!storageAvailable) {
+            document.getElementById('storageWarning').style.display = 'block';
+        }
+
+        // Ma'lumotlarni LocalStorage dan olish (yoki xotiradan, agar storage ishlamasa)
+        let debts = [];
+        if (storageAvailable) {
+            try {
+                debts = JSON.parse(localStorage.getItem('debts')) || [];
+            } catch (e) {
+                console.error('Saqlangan ma\'lumotlarni o\'qishda xatolik:', e);
+                debts = [];
+            }
+        }
+
+        // Eski dastur ma'lumotlarini yangi "Tarix" formatiga o'tkazish
+        function ensureHistoryFormat() {
+            let changed = false;
+            debts.forEach(debt => {
+                if (!debt.history) {
+                    debt.history = [{
+                        date: debt.dateAdded || new Date().toISOString().split('T')[0],
+                        itemType: debt.itemType || 'Noma\'lum',
+                        amount: debt.amount,
+                        action: 'add'
+                    }];
+                    changed = true;
+                }
+            });
+            if (changed) {
+                saveDebts();
+            }
+        }
+        ensureHistoryFormat();
+
+        // Ma'lumotlarni saqlashda xatolikni ushlab olish (masalan, xotira to'lib qolganda)
+        // Agar localStorage ishlamasa, ma'lumot xotirada (shu sahifa ochiq turgunicha) saqlanadi va davom etiladi
+        function saveDebts() {
+            if (!storageAvailable) return true;
+            try {
+                localStorage.setItem('debts', JSON.stringify(debts));
+                return true;
+            } catch (e) {
+                console.error('Saqlashda xatolik:', e);
+                showAlert('Xatolik', 'Ma\'lumotlarni doimiy saqlab bo\'lmadi (xotira to\'lgan yoki bloklangan). Ma\'lumot shu sahifa ochiq turgunicha saqlanadi.');
+                return true;
+            }
+        }
+
+        // Sana inputlariga bugungi sanani qo'yish
+        document.getElementById('writtenDate').valueAsDate = new Date();
+        document.getElementById('modalDate').valueAsDate = new Date();
+
+        // Tablarni almashtirish
+        function switchTab(tabName, clickedBtn = null) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(tabName).classList.add('active');
+            
+            if (clickedBtn) {
+                clickedBtn.classList.add('active');
+            } else {
+                document.getElementById('tab-' + tabName).classList.add('active');
+            }
+
+            if (tabName === 'debtors') {
+                displayDebtors();
+                updateStats();
+            }
+        }
+
+        // Forma maydonlarini tekshirish
+        function clearFieldErrors() {
+            document.querySelectorAll('.field-error').forEach(el => el.classList.remove('show'));
+        }
+
+        function showFieldError(id) {
+            const el = document.getElementById(id + '-error');
+            if (el) el.classList.add('show');
+        }
+
+        // Yangi qarz qo'shish
+        function addDebt(e) {
+            e.preventDefault();
+            clearFieldErrors();
+
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const writtenDate = document.getElementById('writtenDate').value;
+            const itemType = document.getElementById('itemType').value;
+            const amountRaw = document.getElementById('amount').value;
+            const amount = parseFloat(amountRaw);
+
+            let hasError = false;
+            if (!name) { showFieldError('name'); hasError = true; }
+            if (!phone) { showFieldError('phone'); hasError = true; }
+            if (!amountRaw || isNaN(amount) || amount <= 0) { showFieldError('amount'); hasError = true; }
+            if (!itemType) { showAlert('Xatolik', 'Iltimos, xizmat turini tanlang.'); hasError = true; }
+            if (!writtenDate) { showAlert('Xatolik', 'Iltimos, sanani tanlang.'); hasError = true; }
+
+            if (hasError) return;
+
+            const newDebt = {
+                id: Date.now(),
+                name: name,
+                phone: phone,
+                dateAdded: writtenDate,
+                amount: amount,
+                paid: false,
+                history: [
+                    {
+                        date: writtenDate,
+                        itemType: itemType,
+                        amount: amount,
+                        action: 'add'
+                    }
+                ]
+            };
+
+            debts.push(newDebt);
+            if (!saveDebts()) return;
+            
+            document.getElementById('addDebtForm').reset();
+            document.getElementById('writtenDate').valueAsDate = new Date(); 
+            
+            showToast('Qarz muvaffaqiyatli saqlandi ✅', 'success');
+            switchTab('debtors');
+        }
+
+        // Qarzdorlarni ekranga chiqarish
+        function displayDebtors() {
+            const container = document.getElementById('debtorsContainer');
+            const searchVal = document.getElementById('searchInput').value.toLowerCase();
+            
+            const filteredDebts = debts.filter(debt => {
+                if (!searchVal) return true;
+                const nameMatch = debt.name.toLowerCase().includes(searchVal);
+                const phoneMatch = debt.phone.includes(searchVal);
+                const serviceMatch = (debt.history || []).some(h => (h.itemType || '').toLowerCase().includes(searchVal));
+                return nameMatch || phoneMatch || serviceMatch;
+            }).sort((a, b) => (a.paid === b.paid) ? 0 : a.paid ? 1 : -1); // To'lanmaganlar yuqorida
+
+            if (filteredDebts.length === 0) {
+                container.innerHTML = '<div class="empty-message">Qarzdorlar topilmadi.</div>';
+                return;
+            }
+
+            container.innerHTML = filteredDebts.map(debt => {
+                const status = debt.paid ? 'paid' : 'pending';
+                const statusText = debt.paid ? 'To\'langan' : 'Kutilmoqda';
+                
+                const adds = debt.history.filter(h => h.action === 'add');
+                const lastItem = adds.length > 0 ? adds[adds.length - 1].itemType : 'Kiritilmagan';
+
+                return `
+                    <div class="debtor-card ${debt.paid ? 'paid' : ''}">
+                        <div class="debtor-header">
+                            <div class="debtor-info">
+                                <h3>${escapeHtml(debt.name)}</h3>
+                                <p>📱 ${escapeHtml(debt.phone)}</p>
+                                <p>📦 Oxirgi xizmat: <b>${escapeHtml(lastItem)}</b></p>
+                            </div>
+                            <div class="debtor-amount">${debt.amount.toLocaleString('uz-UZ')} so'm</div>
+                        </div>
+
+                        <div class="time-info">
+                            <span>📅 Ilk yozilgan: <b>${formatDate(debt.dateAdded)}</b></span>
+                            <span class="debtor-status ${status}">${statusText}</span>
+                        </div>
+
+                        <div class="debtor-actions">
+                            ${!debt.paid ? `<button class="btn-action btn-add" onclick="openActionModal(${debt.id}, 'add')">➕ Yana qo'shish</button>` : ''}
+                            ${!debt.paid ? `<button class="btn-action btn-success" onclick="openActionModal(${debt.id}, 'repay')">💸 Qaytarish</button>` : ''}
+                            <button class="btn-action btn-warning" onclick="openEditModal(${debt.id})">✏️ Tahrirlash</button>
+                            <button class="btn-action btn-info" onclick="openHistoryModal(${debt.id}, '${escapeHtml(debt.name).replace(/'/g, "\\'")}')">📜 Tarix</button>
+                            <button class="btn-action btn-danger" onclick="deleteDebt(${debt.id})">🗑️ O'chirish</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // HTML-injection'dan himoyalanish uchun
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // Qarz qo'shish yoki qaytarish uchun modalni ochish
+        function openActionModal(id, type) {
+            document.getElementById('modalDebtId').value = id;
+            document.getElementById('modalAmount').value = '';
+            document.getElementById('modalActionType').value = type;
+            document.getElementById('modalDate').valueAsDate = new Date();
+            
+            const title = document.getElementById('modalTitle');
+            const btn = document.getElementById('modalConfirmBtn');
+            const typeContainer = document.getElementById('extraItemTypeContainer');
+            
+            if (type === 'add') {
+                title.textContent = "Yana summa qo'shish";
+                btn.textContent = "➕ Qo'shish";
+                btn.className = "btn-action btn-add";
+                typeContainer.style.display = 'block';
+            } else {
+                title.textContent = "Qarzni qaytarish (Summani ayirish)";
+                btn.textContent = "✅ Qaytarish";
+                btn.className = "btn-action btn-success";
+                typeContainer.style.display = 'none';
+            }
+            
+            document.getElementById('actionModal').style.display = 'flex';
+        }
+
+        // Tahrirlash modalini ochish
+        function openEditModal(id) {
+            const debt = debts.find(d => d.id === id);
+            if (!debt) return;
+            document.getElementById('editDebtId').value = id;
+            document.getElementById('editName').value = debt.name;
+            document.getElementById('editPhone').value = debt.phone;
+            document.getElementById('editModal').style.display = 'flex';
+        }
+
+        function confirmEdit() {
+            const id = parseInt(document.getElementById('editDebtId').value);
+            const newName = document.getElementById('editName').value.trim();
+            const newPhone = document.getElementById('editPhone').value.trim();
+
+            if (!newName || !newPhone) {
+                showAlert('Xatolik', 'Ism va telefon raqami bo\'sh bo\'lishi mumkin emas.');
+                return;
+            }
+
+            const debtIndex = debts.findIndex(d => d.id === id);
+            if (debtIndex !== -1) {
+                debts[debtIndex].name = newName;
+                debts[debtIndex].phone = newPhone;
+                if (!saveDebts()) return;
+                displayDebtors();
+                closeModal('editModal');
+                showToast('Ma\'lumotlar yangilandi ✅', 'success');
+            }
+        }
+
+        // Tarixni ko'rish modalini ochish
+        function openHistoryModal(id, name) {
+            const debt = debts.find(d => d.id === id);
+            if (!debt) return;
+
+            document.getElementById('historyModalTitle').textContent = `${debt.name} - Qarz Tarixi`;
+            const container = document.getElementById('historyListContainer');
+            
+            if (!debt.history || debt.history.length === 0) {
+                container.innerHTML = '<div class="empty-message">Tarix mavjud emas.</div>';
+            } else {
+                container.innerHTML = debt.history.map(item => {
+                    const isRepay = item.action === 'repay';
+                    const icon = isRepay ? '✅' : '📦';
+                    const title = isRepay ? 'Qarz qaytarildi' : item.itemType;
+                    const sign = isRepay ? '-' : '+';
+                    
+                    return `
+                        <div class="history-item ${isRepay ? 'repay' : ''}">
+                            <div class="history-item-header">
+                                <span class="history-item-title">${icon} ${escapeHtml(title)}</span>
+                                <span class="history-item-amount">${sign} ${item.amount.toLocaleString('uz-UZ')} so'm</span>
+                            </div>
+                            <div class="history-item-date">
+                                📅 ${formatDate(item.date)}
+                            </div>
+                        </div>
+                    `;
+                }).reverse().join(''); // Yangilari yuqorida bo'lishi uchun reverse() qilinadi
+            }
+
+            document.getElementById('historyModal').style.display = 'flex';
+        }
+
+        // Modalni yopish
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Modal ichidagi harakatni tasdiqlash
+        function confirmModalAction() {
+            const id = parseInt(document.getElementById('modalDebtId').value);
+            const amountVal = parseFloat(document.getElementById('modalAmount').value);
+            const type = document.getElementById('modalActionType').value;
+            const actionDate = document.getElementById('modalDate').value;
+            const itemType = document.getElementById('extraItemType').value;
+            
+            if (!amountVal || isNaN(amountVal) || amountVal <= 0) {
+                showAlert('Xatolik', "Iltimos, to'g'ri summa kiriting!");
+                return;
+            }
+            if (!actionDate) {
+                showAlert('Xatolik', "Iltimos, sanani tanlang!");
+                return;
+            }
+
+            const debtIndex = debts.findIndex(d => d.id === id);
+            if (debtIndex !== -1) {
+                if (type === 'add') {
+                    debts[debtIndex].amount += amountVal;
+                    debts[debtIndex].history.push({
+                        date: actionDate,
+                        itemType: itemType,
+                        amount: amountVal,
+                        action: 'add'
+                    });
+                } else {
+                    if (amountVal > debts[debtIndex].amount) {
+                        showAlert('Xatolik', "Qaytarilayotgan summa qarz miqdoridan katta bo'lishi mumkin emas.");
+                        return;
+                    }
+                    debts[debtIndex].amount -= amountVal;
+                    debts[debtIndex].history.push({
+                        date: actionDate,
+                        itemType: 'Qaytarildi',
+                        amount: amountVal,
+                        action: 'repay'
+                    });
+                    
+                    // Agar summa 0 yoki manfiy bo'lsa, to'langan deb hisoblaymiz
+                    if (debts[debtIndex].amount <= 0) {
+                        debts[debtIndex].amount = 0;
+                        debts[debtIndex].paid = true;
+                    }
+                }
+                
+                if (!saveDebts()) return;
+                displayDebtors();
+                updateStats();
+                closeModal('actionModal');
+                showToast(type === 'add' ? "Summa qo'shildi ✅" : "To'lov qayd etildi ✅", 'success');
+            }
+        }
+
+        // Qarzdorni o'chirish (custom tasdiqlash modali orqali)
+        function deleteDebt(id) {
+            const debt = debts.find(d => d.id === id);
+            if (!debt) return;
+            showConfirm(
+                "O'chirishni tasdiqlang",
+                `"${debt.name}" ma'lumotini butunlay o'chirib tashlaysizmi? Bu amalni ortga qaytarib bo'lmaydi.`,
+                () => {
+                    debts = debts.filter(d => d.id !== id);
+                    if (!saveDebts()) return;
+                    displayDebtors();
+                    updateStats();
+                    showToast("Qarzdor o'chirildi", 'success');
+                }
+            );
+        }
+
+        // Umumiy tasdiqlash modali
+        function showConfirm(title, text, onYes) {
+            document.getElementById('confirmModalTitle').textContent = title;
+            document.getElementById('confirmModalText').textContent = text;
+            const yesBtn = document.getElementById('confirmModalYesBtn');
+            const newYesBtn = yesBtn.cloneNode(true); // eski listenerlarni tozalash
+            yesBtn.parentNode.replaceChild(newYesBtn, yesBtn);
+            newYesBtn.addEventListener('click', () => {
+                closeModal('confirmModal');
+                onYes();
+            });
+            document.getElementById('confirmModal').style.display = 'flex';
+        }
+
+        // Umumiy xabar (alert) modali
+        function showAlert(title, text) {
+            document.getElementById('alertModalTitle').textContent = title;
+            document.getElementById('alertModalText').textContent = text;
+            document.getElementById('alertModal').style.display = 'flex';
+        }
+
+        // Vaqtinchalik xabar (toast)
+        let toastTimeout;
+        function showToast(message, type) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast show ' + (type || '');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+        // Qidirish funksiyasi
+        function searchDebtors() {
+            displayDebtors();
+        }
+
+        // Statistikalarni yangilash
+        function updateStats() {
+            const unpaidDebts = debts.filter(d => !d.paid);
+            
+            document.getElementById('total-debtors').textContent = unpaidDebts.length;
+            document.getElementById('total-amount').textContent = unpaidDebts.reduce((sum, d) => sum + d.amount, 0).toLocaleString('uz-UZ');
+        }
+
+        // Sanani chiroyli formatda chiqarish
+        function formatDate(dateStr) {
+            if(!dateStr) return "Noma'lum";
+            const date = new Date(dateStr);
+            if (isNaN(date.getTime())) return "Noma'lum";
+            return date.toLocaleDateString('uz-UZ', { year: 'numeric', month: 'long', day: 'numeric' });
+        }
+
+        // Ma'lumotlarni JSON fayl sifatida yuklab olish (zaxira nusxa)
+        function exportData() {
+            if (debts.length === 0) {
+                showAlert('Bo\'sh', 'Hozircha eksport qilish uchun ma\'lumot yo\'q.');
+                return;
+            }
+            const dataStr = JSON.stringify(debts, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const dateSuffix = new Date().toISOString().split('T')[0];
+            a.href = url;
+            a.download = `qarz-daftari-zaxira-${dateSuffix}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Zaxira nusxa yuklab olindi ✅', 'success');
+        }
+
+        // JSON fayldan ma'lumotlarni tiklash
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (!Array.isArray(imported)) {
+                        throw new Error('Noto\'g\'ri format');
+                    }
+                    showConfirm(
+                        "Ma'lumotlarni tiklash",
+                        `Faylda ${imported.length} ta yozuv topildi. Mavjud ma'lumotlar bilan birlashtirilsinmi? (Bir xil ID'lar almashtiriladi)`,
+                        () => {
+                            const existingIds = new Set(debts.map(d => d.id));
+                            imported.forEach(newDebt => {
+                                if (!newDebt.history) {
+                                    newDebt.history = [{
+                                        date: newDebt.dateAdded || new Date().toISOString().split('T')[0],
+                                        itemType: newDebt.itemType || 'Noma\'lum',
+                                        amount: newDebt.amount,
+                                        action: 'add'
+                                    }];
+                                }
+                                if (existingIds.has(newDebt.id)) {
+                                    const idx = debts.findIndex(d => d.id === newDebt.id);
+                                    debts[idx] = newDebt;
+                                } else {
+                                    debts.push(newDebt);
+                                }
+                            });
+                            if (!saveDebts()) return;
+                            displayDebtors();
+                            updateStats();
+                            showToast('Ma\'lumotlar muvaffaqiyatli tiklandi ✅', 'success');
+                        }
+                    );
+                } catch (err) {
+                    showAlert('Xatolik', 'Fayl formatini o\'qib bo\'lmadi. Iltimos, to\'g\'ri zaxira faylini tanlang.');
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        // Dastur ishga tushganda statlarni yangilash
+        window.addEventListener('load', () => {
+            updateStats();
+        });
+    </script>
+</body>
+</html>
